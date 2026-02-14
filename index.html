@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Manoj ❤️ Parul</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(#ffe0ec,#ffc1da);
+font-family:Arial;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+.page{text-align:center;width:100%;color:#ff2f6e;}
+
+.questionBox{
+background:white;
+padding:22px 30px;
+border-radius:20px;
+font-size:28px;
+font-family:cursive;
+display:inline-block;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.yesBtn{
+background:#ff2f6e;
+color:white;
+padding:15px 45px;
+border-radius:40px;
+border:none;
+font-size:18px;
+margin-top:30px;
+}
+
+.noBtn{
+background:#b9b9b9;
+color:white;
+border:none;
+border-radius:40px;
+padding:12px 30px;
+margin-top:15px;
+position:absolute;
+}
+
+.reply{margin-top:12px;font-weight:bold;}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.yesScreen{text-align:center;color:#ff2f6e;padding:20px;}
+.big{font-size:2.5rem;font-weight:bold;}
+.bar{background:#ff6fa5;color:white;padding:10px;border-radius:20px;margin:20px auto;width:160px;}
+.quote{background:white;padding:20px;border-radius:15px;margin-top:20px;font-style:italic;}
+.lines{margin-top:15px;line-height:1.6;}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b6d6cc1b2.mp3">
+</audio>
+
+<div class="page" id="main">
+
+<div style="font-size:50px">💘</div>
+
+<div>Hey there! Manoj has a question for Parul...</div><br>
+
+<div class="questionBox">Will You Be My Valentine?</div><br>
+
+<button class="yesBtn" id="yes">Yes 💖</button><br>
+<button class="noBtn" id="no">No 😳</button>
+
+<div class="reply" id="reply"></div>
+
+</div>
+
+<script>
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+const reply=document.getElementById("reply");
+
+let size=1;
+let count=0;
+
+const messages=[
+"Hey! That hurt 😭",
+"Are you sure? 🥺",
+"I brought chocolates 🍫",
+"Still no?? I'm cute 😌",
+"Last chance 👀",
+"Okay now teasing 😏",
+"YES is loading ❤️",
+"Stop playing Parul 😂"
+];
+
+function moveNo(){
+count++;
+reply.innerText=messages[count%messages.length];
+size-=0.08;
+if(size<0.35) size=0.35;
+no.style.transform=`scale(${size})`;
+no.style.left=Math.random()*(window.innerWidth-120)+"px";
+no.style.top=Math.random()*(window.innerHeight-60)+"px";
+}
+
+no.addEventListener("mouseover",moveNo);
+no.addEventListener("touchstart",moveNo);
+
+yes.onclick=()=>{
+document.body.innerHTML=`
+<div class="yesScreen">
+<div style="font-size:60px">💖</div>
+<div class="big">Yay! You Said Yes!</div>
+
+<div class="lines">
+<p>Today just became extra special ✨</p>
+<p>You’ve officially stolen my heart 💘</p>
+<p>I promise laughs, memories, and endless love 🥰</p>
+<p>Let’s create beautiful moments together 💕</p>
+</div>
+
+<p><b>Manoj</b> is the luckiest person right now!</p>
+
+<div class="bar">Love Level: ∞</div>
+
+<div class="quote">
+“You are my today and all of my tomorrows.”
+<br><br>
+Parul ❤️ Manoj
+</div>
+</div>
+`;
+fireHearts();
+fireworks();
+};
+
+function fireHearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+}
+
+function fireworks(){
+for(let i=0;i<40;i++){
+let spark=document.createElement("div");
+spark.innerHTML="✨";
+spark.style.position="absolute";
+spark.style.left=Math.random()*100+"vw";
+spark.style.top=Math.random()*100+"vh";
+spark.style.fontSize="20px";
+document.body.appendChild(spark);
+setTimeout(()=>spark.remove(),2000);
+}
+}
+
+fireHearts();
+
+</script>
+</body>
+</html>
